@@ -1,0 +1,9 @@
+_build/
+.omo/
+*.exe
+*.o
+bin/
+obj/
+*.layout
+.vscode/
+~$*
