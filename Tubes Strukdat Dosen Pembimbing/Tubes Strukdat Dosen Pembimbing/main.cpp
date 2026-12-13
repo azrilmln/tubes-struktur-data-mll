@@ -12,6 +12,8 @@ int main() {
         cout << "\n=============================================\n";
         cout << "   APLIKASI DATA BIMBINGAN TUGAS AKHIR       \n";
         cout << "=============================================\n";
+        cout << "Aturan kuota: mahasiswa maks. 2 dosen pembimbing;\n";
+        cout << "              dosen maks. 5 mahasiswa bimbingan.\n";
         cout << "1. Tambah Data Dosen (Parent)\n";
         cout << "2. Tambah Data Mahasiswa & Relasi (Child)\n";
         cout << "3. Hapus Data Dosen\n";

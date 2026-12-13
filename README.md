@@ -18,8 +18,9 @@ Aplikasi konsol C++ untuk mengelola relasi bimbingan tugas akhir antara dosen da
 - `ListParent` berbasis Doubly Linked List menyimpan data dosen (`first`, `last`, `prev`, `next`).
 - `ListChild` berbasis Single Linked List pada setiap dosen menyimpan mahasiswa bimbingannya
   lewat pointer `child`.
-- Satu mahasiswa dibimbing minimal 1 dan maksimal 2 dosen. Aturan ini ditegakkan oleh fungsi
-  `searchDosen`, `isMahasiswaInDosen`, dan `hitungJumlahPembimbing` pada `mll.cpp`.
+- Satu mahasiswa dibimbing minimal 1 dan maksimal 2 dosen, dan satu dosen membimbing
+  maksimal 5 mahasiswa. Kedua kuota ini ditegakkan oleh fungsi `searchDosen`,
+  `isMahasiswaInDosen`, `hitungJumlahPembimbing`, dan `hitungJumlahMahasiswa` pada `mll.cpp`.
 
 Menu utama: tambah dosen, tambah mahasiswa dan relasi, hapus dosen, hapus mahasiswa,
 tampilkan semua data, cari mahasiswa per NIP, cari dosen per NIM, dan rekap beban bimbingan.
@@ -40,8 +41,8 @@ g++ -std=c++17 -Wall -o app main.cpp mll.cpp
 
 ## Isi repo
 
-- `Laporan_Tubes_Tahap_2_Final_Kelompok_10.docx` — laporan akhir Tahap 2 (final).
-- `Laporan tubes tahap 1_Kelompok 10.pdf` — laporan Tahap 1.
+- `Laporan_Tubes_Tahap_2_Final_Kelompok_10_Revisi.docx` — laporan akhir Tahap 2 (final) revisi.
+- `Laporan_Tubes_Tahap_2_Final_Kelompok_10_Revisi.pdf` — versi PDF dari laporan revisi.
 - `assets_laporan/` — gambar laporan (diagram MLL, flowchart, tangkapan layar terminal).
 - Folder proyek Code::Blocks berisi kode sumber C++.
 

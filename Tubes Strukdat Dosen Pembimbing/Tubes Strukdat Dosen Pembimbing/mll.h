@@ -66,6 +66,7 @@ adrChild alokasiMahasiswa(string nim, string nama, string judulTA);
 adrParent searchDosen(ListParent L, string nip);
 bool isMahasiswaInDosen(adrParent P, string nim);
 int hitungJumlahPembimbing(ListParent L, string nim);
+int hitungJumlahMahasiswa(adrParent P);
 
 // Prosedur Penambahan Data (Insert)
 void insertLastDosen(ListParent &L, adrParent P);

@@ -64,6 +64,20 @@ int hitungJumlahPembimbing(ListParent L, string nim) {
     return count;          // Kembalikan total dosen pembimbing yang ditemukan (0, 1, atau 2)
 }
 
+// Menghitung jumlah mahasiswa yang sedang dibimbing oleh dosen P
+int hitungJumlahMahasiswa(adrParent P) {
+    if (P == NULL) {          // Dosen tidak ada, jumlah mahasiswa nol
+        return 0;
+    }
+    int count = 0;            // Variabel penghitung dimulai dari 0
+    adrChild C = P->child;    // Mulai dari mahasiswa pertama milik dosen P
+    while (C != NULL) {       // Telusuri seluruh list child dosen P
+        count++;              // Tambah hitungan mahasiswa +1
+        C = C->next;          // Geser ke node mahasiswa berikutnya
+    }
+    return count;             // Kembalikan total mahasiswa bimbingan dosen P
+}
+
 // Menambahkan data dosen baru di urutan paling AKHIR (Insert Last - DLL)
 void insertLastDosen(ListParent &L, adrParent P) {
     // Validasi 1: Cek agar tidak ada NIP dosen yang ganda/duplikat
@@ -107,6 +121,13 @@ void insertFirstMahasiswa(ListParent &L, string nipDosen, adrChild C) {
     if (hitungJumlahPembimbing(L, C->info.nim) >= 2) {
         cout << "[Gagal] Mahasiswa sudah memiliki maksimal 2 dosen pembimbing!\n";
         delete C;
+        return;
+    }
+
+    // Validasi 4: Aturan akademik -> 1 dosen maksimal hanya boleh membimbing 5 mahasiswa
+    if (hitungJumlahMahasiswa(P) >= 5) {
+        cout << "[Gagal] Dosen " << P->info.nama << " sudah mencapai batas maksimal 5 mahasiswa bimbingan!\n";
+        delete C; // Hapus memori node mahasiswa agar tidak bocor (memory leak)
         return;
     }
 
@@ -283,13 +304,8 @@ void rekapBebanBimbingan(ListParent L) {
 
     cout << "\n=== REKAPITULASI BEBAN BIMBINGAN ===\n";
     while (P != NULL) {
-        // Hitung jumlah node child pada dosen P
-        int count = 0;
-        adrChild C = P->child;
-        while (C != NULL) {
-            count++;
-            C = C->next;
-        }
+        // Hitung jumlah mahasiswa bimbingan dosen P memakai fungsi helper
+        int count = hitungJumlahMahasiswa(P);
 
         cout << "- " << P->info.nama << " (" << P->info.nip << ") : " << count << " mahasiswa\n";
 

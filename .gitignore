@@ -1,6 +1,7 @@
 _build/
 .omo/
 *.exe
+*.zip
 *.o
 bin/
 obj/
